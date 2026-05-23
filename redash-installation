@@ -1,0 +1,27 @@
+cloning public repo for Redash
+git clone https://github.com/getredash/setup
+
+you will get one setup directory
+cd setup
+
+Execute the setup.sh file
+sudo ./setup.sh
+
+This setup installs Docker and Docker Compose if not there and automatically compose up the containers
+
+this automatically create
+/opt/redash/
+
+Here compose.yaml file sits
+cd /opt/redash
+ls
+CREATE USER readonly WITH PASSWORD 'password';
+-- Grant CONNECT privilege on the database
+GRANT CONNECT ON DATABASE database-nameTO readonly;
+-- Switch to the target database
+-- Grant USAGE on all schemas in the database:
+GRANT USAGE ON SCHEMA public TO readonly;
+-- Grant SELECT on all tables in the public schema:
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly;
+-- If you want the user to have SELECT privileges on all future tables:
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO readonly;
